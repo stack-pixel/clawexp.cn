@@ -1,0 +1,80 @@
+/* Stats Section v3 — 一行流极简 */
+.stats-section {
+  width: 100%;
+  margin-top: var(--space-lg);
+}
+
+.stats-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 0;
+  flex-wrap: wrap;
+}
+
+/* 每组统计 */
+.stats-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 分隔点 */
+.stats-divider {
+  color: var(--text-muted);
+  opacity: 0.3;
+  font-size: 18px;
+  user-select: none;
+}
+
+/* 图标 */
+.stat-icon-inline {
+  display: flex;
+  align-items: center;
+  opacity: 0.6;
+}
+
+.stat-red .stat-icon-inline { color: var(--lobster-red-light); }
+.stat-orange .stat-icon-inline { color: var(--lobster-orange); }
+.stat-gold .stat-icon-inline { color: var(--lobster-gold); }
+
+/* 数字 */
+.stat-number-inline {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* 标签 */
+.stat-label-inline {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+/* 加载态 */
+.stats-loading-text {
+  font-size: 13px;
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .stats-inline {
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .stat-number-inline {
+    font-size: 17px;
+  }
+
+  .stat-label-inline {
+    font-size: 11px;
+  }
+}

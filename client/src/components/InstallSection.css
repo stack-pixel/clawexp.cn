@@ -1,0 +1,135 @@
+/* Install Section v3 — 简洁版 */
+.install-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.install-hint {
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-align: center;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* 发光 CTA 按钮 */
+.install-copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 320px;
+  padding: 14px var(--space-lg);
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  color: white;
+  background: linear-gradient(135deg, var(--lobster-red) 0%, var(--lobster-red-dark) 100%);
+  box-shadow: 0 4px 16px rgba(255, 68, 56, 0.25);
+  transition: all var(--duration-normal) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+.install-copy-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transition: left 0.5s var(--ease-out);
+}
+
+.install-copy-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(255, 68, 56, 0.35);
+}
+
+.install-copy-btn:hover::before {
+  left: 100%;
+}
+
+.install-copy-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(255, 68, 56, 0.2);
+}
+
+.install-copy-btn.copied {
+  background: linear-gradient(135deg, #27ae60, #219a52);
+  box-shadow: 0 4px 16px rgba(39, 174, 96, 0.25);
+}
+
+.btn-icon-wrap {
+  display: flex;
+  align-items: center;
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+
+.install-copy-btn.copied .btn-icon-wrap {
+  animation: check-pop 0.3s var(--ease-spring);
+}
+
+@keyframes check-pop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* 龙虾引导提示 */
+.install-claw-hint {
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+
+.install-claw-hint a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dashed var(--text-muted);
+  transition: color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+
+.install-claw-hint a:hover {
+  color: var(--text-secondary);
+  border-color: var(--text-secondary);
+}
+
+/* OpenClaw 链接 */
+.openclaw-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-full);
+  transition: all var(--duration-fast) var(--ease-out);
+  border: 1px solid transparent;
+}
+
+.openclaw-link:hover {
+  color: var(--lobster-red-light);
+  background: var(--bg-glass);
+  border-color: var(--border-subtle);
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .install-copy-btn {
+    font-size: 14px;
+    padding: 12px var(--space-md);
+  }
+}

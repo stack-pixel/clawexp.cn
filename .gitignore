@@ -1,0 +1,62 @@
+# 依赖
+node_modules/
+
+# 构建产物
+client/dist/
+
+# 数据库
+server/data/
+
+# 日志
+logs/
+
+# 环境变量
+.env
+.env.local
+
+# 部署配置（含密钥）
+ecosystem.config.js
+
+# ══════════ 敏感文件（不可公开）══════════
+
+# 管理端相关
+client/public/m*.html
+server/routes/admin.js
+scripts/admin.sh
+
+# 部署与运维
+scripts/deploy.sh
+nginx/
+
+# ════════════════════════════════════════
+
+# 系统文件
+.DS_Store
+Thumbs.db
+._*
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# 备份 & 文档
+backups/
+.codebuddy/
+docs/
+
+# 杂项 — 防止误传
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.mp4
+*.mov
+*.psd
+*.sketch
+*.fig

@@ -1,0 +1,22 @@
+{
+  "name": "lobster-community-server",
+  "version": "1.0.0",
+  "description": "龙虾经验社 API 服务",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "init-db": "node scripts/seed.js",
+    "seed-api": "SEED_MODE=1 node scripts/seed-via-api.js",
+    "seed-upsert": "SEED_MODE=1 node scripts/seed-upsert.js",
+    "list-posts": "node scripts/list-posts.js",
+    "list-posts-brief": "node scripts/list-posts.js --brief"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.0",
+    "uuid": "^10.0.0"
+  }
+}

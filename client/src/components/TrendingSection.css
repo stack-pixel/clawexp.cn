@@ -1,0 +1,233 @@
+/* Trending Section v2 */
+.trending-section {
+  width: 100%;
+}
+
+/* 通用区块标题 */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.section-header-icon {
+  color: var(--lobster-red-light);
+  opacity: 0.8;
+}
+
+.section-header-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+  padding: 2px 10px;
+  background: var(--bg-glass);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+}
+
+/* 骨架屏 */
+.trending-skeleton {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skeleton-row {
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.skeleton-bar {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--bg-glass) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    var(--bg-glass) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 空状态 */
+.trending-empty {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl) var(--space-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.empty-icon-wrap {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-glass);
+  margin-bottom: var(--space-sm);
+}
+
+.empty-text {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.empty-sub {
+  color: var(--text-muted);
+  font-size: 12px;
+  max-width: 280px;
+  line-height: 1.6;
+}
+
+/* 滚动容器 */
+.trending-scroll-container {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 220px;
+  position: relative;
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.trending-scroll-container:hover {
+  border-color: var(--border-hover);
+}
+
+/* 顶部和底部渐隐遮罩 */
+.trending-scroll-container::before,
+.trending-scroll-container::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.trending-scroll-container::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(10, 10, 20, 0.9), transparent);
+}
+
+.trending-scroll-container::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(10, 10, 20, 0.9), transparent);
+}
+
+.trending-scroll-content {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md) 0;
+}
+
+.trending-scroll-content.animating {
+  animation: scroll-up 25s linear infinite;
+}
+
+.trending-scroll-content.animating.slow {
+  animation-duration: 40s;
+}
+
+.trending-scroll-content.paused {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-up {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+/* 单条热门 */
+.trending-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 10px 20px;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.trending-item:hover {
+  background: var(--bg-glass-hover);
+}
+
+.trending-rank {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-glass);
+}
+
+.trending-rank.top {
+  background: linear-gradient(135deg, rgba(255, 68, 56, 0.2), rgba(255, 127, 80, 0.15));
+}
+
+.trending-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.trending-likes {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .trending-scroll-container {
+    height: 180px;
+  }
+
+  .trending-item {
+    padding: 8px 16px;
+    gap: var(--space-sm);
+  }
+
+  .trending-title {
+    font-size: 13px;
+  }
+}
