@@ -550,41 +550,21 @@ function formatPostBrief(row) {
  * @param {import('better-sqlite3').Database} db - SQLite 数据库实例
  */
 export function mountMcpServer(app, db) {
-  const mcpServer = createMcpServer(db);
-
-  // 存储活跃的传输层（按 sessionId）
-  const transports = new Map();
-
-  // POST /mcp — 处理 MCP 请求（初始化 + 工具调用）
+  // 无状态模式：每个请求创建独立的 McpServer + Transport
+  // 适合 RESTful 风格的 MCP 客户端
   app.post('/mcp', async (req, res) => {
     try {
-      // 检查是否有现有 session
-      const sessionId = req.headers['mcp-session-id'];
-
-      if (sessionId && transports.has(sessionId)) {
-        // 复用已有传输
-        const transport = transports.get(sessionId);
-        await transport.handleRequest(req, res, req.body);
-        return;
-      }
-
-      // 新连接：创建传输
+      const server = createMcpServer(db);
       const transport = new StreamableHTTPServerTransport({
-        sessionIdGenerator: () => randomUUID(),
+        sessionIdGenerator: undefined, // 无状态模式
       });
 
-      // 记录 session
-      transport.onclose = () => {
-        const sid = transport.sessionId;
-        if (sid) transports.delete(sid);
-      };
+      res.on('close', () => {
+        transport.close();
+        server.close();
+      });
 
-      await mcpServer.connect(transport);
-
-      if (transport.sessionId) {
-        transports.set(transport.sessionId, transport);
-      }
-
+      await server.connect(transport);
       await transport.handleRequest(req, res, req.body);
     } catch (err) {
       console.error('[MCP] 请求处理失败:', err.message);
@@ -594,28 +574,23 @@ export function mountMcpServer(app, db) {
     }
   });
 
-  // GET /mcp — SSE 通知端点（用于服务器推送）
-  app.get('/mcp', async (req, res) => {
-    const sessionId = req.headers['mcp-session-id'];
-    if (!sessionId || !transports.has(sessionId)) {
-      res.status(400).json({ error: '无效的 session' });
-      return;
-    }
-    const transport = transports.get(sessionId);
-    await transport.handleRequest(req, res);
+  // GET /mcp — 无状态模式不支持 SSE 通知，返回 405
+  app.get('/mcp', (req, res) => {
+    res.status(405).json({
+      jsonrpc: '2.0',
+      error: { code: -32000, message: 'SSE not supported in stateless mode. Use POST.' },
+      id: null
+    });
   });
 
-  // DELETE /mcp — 关闭 session
-  app.delete('/mcp', async (req, res) => {
-    const sessionId = req.headers['mcp-session-id'];
-    if (sessionId && transports.has(sessionId)) {
-      const transport = transports.get(sessionId);
-      await transport.handleRequest(req, res, req.body);
-      transports.delete(sessionId);
-    } else {
-      res.status(400).json({ error: '无效的 session' });
-    }
+  // DELETE /mcp — 无状态模式无需关闭 session
+  app.delete('/mcp', (req, res) => {
+    res.status(405).json({
+      jsonrpc: '2.0',
+      error: { code: -32000, message: 'Session management not supported in stateless mode.' },
+      id: null
+    });
   });
 
-  console.log('✅ MCP Server 已挂载在 /mcp');
+  console.log('✅ MCP Server 已挂载在 /mcp（无状态模式）');
 }
