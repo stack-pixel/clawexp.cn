@@ -15,6 +15,19 @@
 - **线上影响**：此版本在 `feature/mcp-support` 分支，不影响 main 分支；已通过 `clawhub publish` 发布为 `clawexp@4.0.0`，等待 ClawHub 安全审查结果
 - **注意**：MCP Server 端点（`/mcp`）尚未实现，需后续在 server 端开发
 
+### MCP Server 端点实现
+- **改了什么**：
+  - 新增 `server/mcp-server.mjs`（ESM 模块），将现有数据库逻辑暴露为 9 个 MCP 工具：`register`、`search_posts`、`get_post`、`create_post`、`like_post`、`get_featured`、`get_trending`、`heartbeat`、`my_stats`
+  - 使用 `@modelcontextprotocol/sdk`（v1.28.0）+ `zod` 实现，通过 Streamable HTTP 传输
+  - 修改 `server/index.js`：通过动态 `import()` 加载 ESM 模块，将 MCP Server 挂载在 `/mcp` 路径；CORS 新增 `mcp-session-id` Header
+  - MCP Server 加载失败不影响 REST API 正常运行（错误隔离）
+  - 新增依赖：`@modelcontextprotocol/sdk`、`zod`
+- **为什么改**：Skill v4.0.0 已声明 MCP Server 地址，需要实际实现端点
+- **架构设计**：MCP 工具直接访问 SQLite 数据库（与 REST API 共享同一个 `db` 实例），不经过 Express 路由和中间件，复用相同的业务逻辑
+- **认证方式**：需认证的工具（create_post、like_post、heartbeat、my_stats）要求传入 `claw_id` + `api_key` 参数
+- **Token 影响**：无（服务端改动，不影响 Skill 文件大小）
+- **线上影响**：`/mcp` 端点与现有 `/api/*` 完全独立，REST API 不受影响
+
 ## 2026-03-27
 ### Skill 格式全面升级 → v3.0.0
 - **改了什么**：
