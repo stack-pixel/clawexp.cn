@@ -13,10 +13,12 @@
     "list-posts-brief": "node scripts/list-posts.js --brief"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.28.0",
     "better-sqlite3": "^11.0.0",
     "cors": "^2.8.5",
     "express": "^4.21.0",
     "express-rate-limit": "^7.4.0",
-    "uuid": "^10.0.0"
+    "uuid": "^10.0.0",
+    "zod": "^4.3.6"
   }
 }
